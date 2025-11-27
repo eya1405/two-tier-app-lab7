@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web-deployment
+  namespace: lab7
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: lab7-web
+  template:
+    metadata:
+      labels:
+        app: lab7-web
+    spec:
+      containers:
+      - name: web
+        image: najaheya/lab6-web:v1
+        ports:
+        - containerPort: 8080
+        envFrom:
+        - configMapRef:
+            name: lab7-config
+        - secretRef:
+            name: lab7-secret
